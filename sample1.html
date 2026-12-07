@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÀLÀKÉ ATELIER — Nigerian Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F8F5EF;--champ:#D9C7A4;--beige:#E9E0D4;--espresso:#29231F;--char:#171717;--gold:#B69A68;
+--bg:var(--ivory);--fg:var(--espresso);--panel:var(--beige);--line:rgba(41,35,31,.18);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--fg:#F8F5EF;--panel:#29231F;--line:rgba(248,245,239,.2)}}
+:root[data-theme="dark"]{--bg:#171717;--fg:#F8F5EF;--panel:#29231F;--line:rgba(248,245,239,.2)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px;height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.8 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
+.label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:400}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+section{padding:clamp(72px,11vw,160px) 0}
+.btn{display:inline-block;padding:17px 34px;border:1px solid currentColor;font-size:11px;letter-spacing:.26em;text-transform:uppercase;transition:background .5s,color .5s,border-color .5s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.ulink{font-size:11px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:6px}
+/* announcement + nav */
+.ann{background:var(--char);color:var(--champ);text-align:center;font-size:10px;letter-spacing:.3em;padding:9px 12px;position:relative;z-index:60}
+nav{position:fixed;left:0;right:0;top:34px;z-index:50;color:#F8F5EF;transition:background .6s,color .6s,top .4s,border-color .6s;border-bottom:1px solid transparent}
+nav.solid{top:0;background:var(--bg);color:var(--fg);border-color:var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.34em;font-weight:400;white-space:nowrap}
+.logo small{display:block;font:300 8px var(--sans);letter-spacing:.6em;text-align:center;margin-top:2px}
+.links{display:flex;gap:30px}.links a,.tools button{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .5s;transform-origin:left}
+.links a:hover::after{transform:scaleX(1)}
+.tools{display:flex;gap:22px;align-items:center}
+.burger{display:none;width:30px;height:20px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:1px;background:currentColor;transition:.4s}.burger i:nth-child(1){top:4px}.burger i:nth-child(2){top:15px}
+.menu{position:fixed;inset:0;background:var(--char);color:var(--ivory);z-index:70;display:flex;flex-direction:column;justify-content:center;padding:0 10vw;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.menu.open{opacity:1;visibility:visible}
+.menu a{font-family:var(--serif);font-size:clamp(34px,9vw,52px);font-weight:300;padding:6px 0;border-bottom:1px solid rgba(248,245,239,.12)}
+.menu .x{position:absolute;top:24px;right:24px;font-size:11px;letter-spacing:.3em}
+@media(max-width:980px){.links,.tools .hide{display:none}.burger{display:block}}
+/* hero 3D */
+.hero{height:100svh;min-height:640px;padding:0;position:relative;background:var(--char);color:var(--ivory);overflow:hidden;perspective:1400px}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.layer{position:absolute;inset:-6%;display:flex;align-items:flex-end;justify-content:center}
+.l-back{background:#29231F;transform:translateZ(-160px) scale(1.25)}
+.l-mid{transform:translateZ(-40px)}
+.l-mid svg{height:92%;color:#3a322c;margin-bottom:-4%;transform:translateX(-18%)}
+.l-front{transform:translateZ(110px)}
+.l-front svg{height:84%;color:var(--champ);opacity:.92;transform:translateX(12%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(12%) rotateY(-9deg)}to{transform:translateX(12%) rotateY(9deg)}}
+.halo{position:absolute;left:50%;top:50%;width:62vmin;height:62vmin;border:1px solid rgba(182,154,104,.45);border-radius:50%;transform:translate(-50%,-50%) translateZ(-90px)}
+.halo.b{width:84vmin;height:84vmin;border-color:rgba(182,154,104,.2)}
+.hcopy{position:absolute;left:0;right:0;bottom:11vh;z-index:5;transform:translateZ(0)}
+.hcopy h1{font-size:clamp(46px,8.6vw,132px);max-width:9.5em;letter-spacing:-.01em}
+.hcopy h1 em{font-style:italic;color:var(--champ)}
+.hcopy p{max-width:420px;margin:26px 0 34px;color:rgba(248,245,239,.8)}
+.hcopy .btn+.btn{margin-left:14px;border-color:rgba(248,245,239,.4)}
+.scroll{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;writing-mode:vertical-rl;font-size:10px;letter-spacing:.35em;z-index:5;color:var(--champ)}
+@media(max-width:700px){.l-mid{display:none}.l-front svg{transform:translateX(22%);height:70%;animation:none}.hcopy .btn{display:block;margin:0 0 12px!important;text-align:center}.scroll{display:none}.hcopy{bottom:7vh}}
+/* placeholders for photography */
+.ph{position:relative;background:var(--panel);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.ph svg{height:88%;color:var(--gold);opacity:.55;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.ph.dk{background:var(--espresso)}.ph.dk svg{color:var(--champ);opacity:.7}
+.ph.ch{background:var(--champ)}.ph.ch svg{color:var(--espresso);opacity:.35}
+.ph .tag{position:absolute;top:14px;left:16px;font-size:9px;letter-spacing:.28em;opacity:.55;text-transform:uppercase}
+.zoom:hover .ph svg{transform:scale(1.07) translateY(-2%);opacity:.9}
+/* intro */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,7vw,110px);align-items:center}
+.intro h2{font-size:clamp(40px,6vw,88px)}
+.intro .ph{aspect-ratio:4/5}
+.intro .stack{position:relative}.intro .stack .ph.s{position:absolute;width:42%;aspect-ratio:3/4;right:-8%;bottom:-9%;border:10px solid var(--bg)}
+.intro p{max-width:440px}
+@media(max-width:800px){.intro{grid-template-columns:1fr}.intro .stack .ph.s{right:2%}}
+/* 3D collections ring */
+.coll{background:var(--char);color:var(--ivory);overflow:hidden}
+.coll .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.coll h2{font-size:clamp(40px,6vw,84px)}
+.scene{height:clamp(420px,56vw,600px);perspective:1500px;margin-top:40px;cursor:grab;touch-action:pan-y;user-select:none}
+.scene:active{cursor:grabbing}
+.ring{position:relative;width:240px;height:100%;margin:0 auto;transform-style:preserve-3d}
+.card3{position:absolute;inset:6% 0 14% 0;backface-visibility:hidden;color:var(--ivory)}
+.card3 .ph{height:100%;border:1px solid rgba(217,199,164,.25)}
+.card3 b{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font:400 22px var(--serif);letter-spacing:.06em}
+.card3 span{position:absolute;left:0;right:0;bottom:-66px;text-align:center;font-size:9px;letter-spacing:.3em;color:var(--champ)}
+.hint{text-align:center;font-size:10px;letter-spacing:.3em;color:var(--champ);margin-top:12px}
+@media(max-width:600px){.ring{width:180px}}
+/* featured */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px);margin-top:50px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+.prod{perspective:900px}
+.tilt{transition:transform .35s ease-out;transform-style:preserve-3d}
+.prod .ph{aspect-ratio:3/4.3}
+.prod .meta{padding-top:16px;display:flex;justify-content:space-between;gap:10px}
+.prod h3{font-size:22px;font-weight:400}.prod .c{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+.prod .pr{font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;z-index:2;display:grid;place-items:center}
+.wish svg{width:18px;height:18px;fill:none;stroke:var(--fg);stroke-width:1;transition:fill .4s}.wish.on svg{fill:var(--gold);stroke:var(--gold)}
+.view{position:absolute;left:0;right:0;bottom:0;padding:14px;text-align:center;font-size:10px;letter-spacing:.28em;background:var(--bg);transform:translateY(101%);transition:transform .5s}
+.prod:hover .view,.prod:focus-within .view{transform:none}
+/* bespoke 3D flip */
+.bes{background:var(--beige);color:var(--espresso)}
+.bes h2{font-size:clamp(40px,6vw,84px);max-width:9em}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:60px 0;perspective:1200px;border-top:1px solid rgba(41,35,31,.25)}
+.step{padding:28px 22px 34px;border-right:1px solid rgba(41,35,31,.18);transition:transform .7s cubic-bezier(.2,.7,.2,1),background .6s;transform-origin:50% 0}
+.step:last-child{border:0}.step:hover{transform:rotateX(-8deg) translateZ(20px);background:var(--ivory)}
+.step .n{font:300 54px var(--serif);color:var(--gold)}.step h3{font-size:24px;font-weight:400;margin:8px 0 10px}.step p{margin:0;font-size:13px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid rgba(41,35,31,.18)}}
+/* editorial */
+.edit{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end}
+.edit .a{grid-column:1/8;aspect-ratio:16/11}.edit .b{grid-column:9/13;aspect-ratio:3/4;margin-bottom:12%}
+.edit .t{grid-column:2/9;margin-top:-6%;position:relative;z-index:2;background:var(--bg);padding:30px 30px 0 0}
+.edit h2{font-size:clamp(38px,5.6vw,80px)}
+@media(max-width:800px){.edit .a,.edit .b,.edit .t{grid-column:1/-1}.edit .b{margin:0}.edit .t{margin:0;padding:24px 0 0}}
+/* testimonials */
+.quote{border:1px solid var(--line);padding:clamp(34px,6vw,80px);text-align:center}
+.quote p{font:italic 300 clamp(24px,3.4vw,42px)/1.3 var(--serif);max-width:26em;margin:0 auto 24px}
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:40px}
+.ig .ph{aspect-ratio:1}
+@media(max-width:800px){.ig{grid-template-columns:repeat(3,1fr)}}
+/* newsletter + footer */
+.news{text-align:center;background:var(--espresso);color:var(--ivory)}
+.news h2{font-size:clamp(38px,6vw,80px)}
+.news form{display:flex;max-width:520px;margin:36px auto 0;border-bottom:1px solid var(--champ)}
+.news input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;padding:14px 0}
+.news input::placeholder{color:rgba(248,245,239,.55)}.news input:focus{outline:none}
+.news button{font-size:10.5px;letter-spacing:.28em;color:var(--champ)}
+footer{background:var(--char);color:rgba(248,245,239,.75);padding:80px 0 40px;font-size:13px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h4{font:400 10px var(--sans);letter-spacing:.3em;color:var(--champ);margin:0 0 18px;text-transform:uppercase}
+footer a{display:block;padding:4px 0}footer a:hover{color:var(--champ)}
+.fb{border-top:1px solid rgba(248,245,239,.12);margin-top:60px;padding-top:24px;font-size:11px;letter-spacing:.1em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}.fg>:first-child{grid-column:1/-1}}
+/* load + reveal (one hero moment only) */
+.hcopy>*{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}.hcopy h1{animation-delay:.2s}.hcopy p{animation-delay:.5s}.hcopy div{animation-delay:.7s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--char);color:var(--champ);padding:14px 26px;font-size:11px;letter-spacing:.2em;opacity:0;transition:.5s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stage,.tilt{transform:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="gown" viewBox="0 0 100 200"><path fill="currentColor" d="M44 8q6-6 12 0l2 18-3 26q18 46 33 142Q50 205 12 194 28 98 47 52L42 26z"/></symbol>
+<symbol id="gown2" viewBox="0 0 100 200"><path fill="currentColor" d="M40 10h20l-2 40q4 22 2 40 12 40 20 104H20Q28 130 38 90q-2-18 2-40z"/></symbol>
+<symbol id="gown3" viewBox="0 0 100 200"><path fill="currentColor" d="M42 8h16l4 44q24 30 28 142H10q4-112 28-142z"/></symbol>
+</svg>
+
+<div class="ann" id="ann">CRAFTED WITH PRECISION. CREATED TO BE REMEMBERED.</div>
+<nav id="nav"><div class="wrap nv">
+<a href="#top" class="logo">ÀLÀKÉ<small>ATELIER</small></a>
+<div class="links"><a href="#top">Home</a><a href="#collections">Collections</a><a href="#bridal">Bridal</a><a href="#bespoke">Bespoke</a><a href="#pieces">Occasion Wear</a><a href="#atelier">Our Atelier</a><a href="#contact">Contact</a></div>
+<div class="tools"><button class="hide">Search</button><button class="hide" id="wc">Wishlist (0)</button><button>Bag (0)</button><button class="burger" id="bg" aria-label="Open menu"><i></i><i></i></button></div>
+</div></nav>
+<div class="menu" id="menu"><button class="x" id="mx">CLOSE</button>
+<a href="#top">Home</a><a href="#collections">Collections</a><a href="#bridal">Bridal</a><a href="#bespoke">Bespoke</a><a href="#pieces">Occasion Wear</a><a href="#atelier">Our Atelier</a><a href="#contact">Contact</a></div>
+
+<header class="hero" id="top">
+<div class="stage" id="stage">
+<div class="layer l-back"></div>
+<div class="halo b"></div><div class="halo"></div>
+<div class="layer l-mid"><svg><use href="#gown3"/></svg></div>
+<div class="layer l-front"><svg><use href="#gown"/></svg></div>
+</div>
+<div class="hcopy"><div class="wrap">
+<h1>The art of timeless <em>elegance</em></h1>
+<p>Where craftsmanship meets individuality. Discover couture created to celebrate the extraordinary.</p>
+<div><a class="btn" href="#collections">Discover the collection</a><a class="btn" href="#bespoke">Book a private consultation</a></div>
+</div></div>
+<div class="scroll">SCROLL</div>
+</header>
+
+<section id="atelier"><div class="wrap intro">
+<div><p class="label" style="color:var(--gold)">The House</p><h2 style="margin:18px 0 28px">Beyond fashion. An expression of art.</h2>
+<p>ÀLÀKÉ ATELIER designs couture around the woman who wears it: refined silhouettes, considered fabrics and close attention to every seam. This text is a placeholder, to be replaced with the house’s own story from the admin dashboard.</p>
+<p style="margin-top:28px"><a class="ulink" href="#bespoke">Our approach</a></p></div>
+<div class="stack"><div class="ph ch"><span class="tag">Editorial photo</span><svg viewBox="0 0 100 200"><use href="#gown2"/></svg></div><div class="ph dk s"><svg viewBox="0 0 100 200"><use href="#gown"/></svg></div></div>
+</div></section>
+
+<section class="coll" id="collections"><div class="wrap">
+<div class="head"><div><p class="label" style="color:var(--champ)">Collections</p><h2 style="margin-top:16px">Five ways to be remembered</h2></div><a class="ulink" href="#pieces">View all pieces</a></div></div>
+<div class="scene" id="scene"><div class="ring" id="ring"></div></div>
+<p class="hint">DRAG TO TURN</p></section>
+
+<section id="pieces"><div class="wrap">
+<p class="label" style="color:var(--gold)">Featured pieces</p><h2 style="font-size:clamp(38px,5.4vw,76px);margin-top:16px">Selected from the atelier</h2>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="bes" id="bespoke"><div class="wrap">
+<p class="label" style="color:#7a6538">The Bespoke Experience</p><h2 style="margin-top:16px">A garment made for one</h2>
+<div class="steps">
+<div class="step"><div class="n">I</div><h3>Private consultation</h3><p>Meet the atelier in person or virtually to share your occasion and vision.</p></div>
+<div class="step"><div class="n">II</div><h3>Design &amp; inspiration</h3><p>Your references become sketches, fabrics and a considered concept.</p></div>
+<div class="step"><div class="n">III</div><h3>Measurements &amp; fitting</h3><p>Precise measurements establish the foundation of the silhouette.</p></div>
+<div class="step"><div class="n">IV</div><h3>Craftsmanship</h3><p>Your piece is constructed with close attention to every detail.</p></div>
+<div class="step"><div class="n">V</div><h3>Final fitting &amp; delivery</h3><p>A last fitting, then delivery to you, wherever you are.</p></div>
+</div><a class="btn" href="#contact">Begin your bespoke journey</a></div></section>
+
+<section id="bridal"><div class="wrap edit">
+<div class="ph ch a zoom"><span class="tag">Campaign image</span><svg viewBox="0 0 100 200"><use href="#gown3"/></svg></div>
+<div class="ph dk b zoom"><svg viewBox="0 0 100 200"><use href="#gown2"/></svg></div>
+<div class="t"><p class="label" style="color:var(--gold)">Editorial · Bridal Couture</p><h2 style="margin:16px 0 22px">The campaign title goes here</h2><p style="max-width:460px">A short campaign story, written by the atelier and managed from the dashboard. Upload full-bleed campaign photography to replace these panels.</p><p><a class="ulink" href="#collections">Explore bridal</a></p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="quote">
+<p class="label" style="color:var(--gold);margin:0 0 24px">Client words</p>
+<p>Verified client testimonials appear here once approved in the admin dashboard.</p>
+<span class="label" style="opacity:.6">Awaiting approved testimonials</span></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px"><h2 style="font-size:clamp(34px,4.6vw,60px)">@alake_atelier</h2><a class="ulink" href="https://www.instagram.com/alake_atelier/" target="_blank" rel="noopener">Follow on Instagram</a></div>
+<div class="ig" id="ig"></div></div></section>
+
+<section class="news" id="contact"><div class="wrap">
+<h2>An invitation to discover.</h2><p style="margin:18px 0 0;opacity:.75">Receive collection announcements and news from the atelier.</p>
+<form id="nf"><input type="email" placeholder="Your email address" aria-label="Email address" required><button>SUBSCRIBE</button></form></div></section>
+
+<footer><div class="wrap"><div class="fg">
+<div><div class="logo" style="color:var(--ivory)">ÀLÀKÉ<small>ATELIER</small></div><p style="max-width:300px;margin-top:20px">Luxury Nigerian couture and bespoke fashion house.</p></div>
+<div><h4>Collections</h4><a href="#collections">Bridal Couture</a><a href="#collections">Evening &amp; Occasion</a><a href="#collections">Aso-Ebi</a><a href="#collections">Bespoke</a></div>
+<div><h4>Support</h4><a href="#contact">Contact</a><a href="#bespoke">Book a consultation</a><a href="#">Shipping &amp; returns</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
+<div><h4>Follow</h4><a href="https://www.instagram.com/alake_atelier/" target="_blank" rel="noopener">Instagram</a><a href="#">WhatsApp</a></div>
+</div><div class="fb"><span>© 2026 ÀLÀKÉ ATELIER</span><span>Lagos, Nigeria</span></div></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),sy=['gown','gown2','gown3'];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+// nav
+const nav=$('#nav'),ann=$('#ann');
+const onS=()=>nav.classList.toggle('solid',scrollY>ann.offsetHeight+20);onS();addEventListener('scroll',onS,{passive:true});
+$('#bg').onclick=()=>$('#menu').classList.add('open');
+$('#mx').onclick=()=>$('#menu').classList.remove('open');
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+// hero 3D tilt
+const hero=$('.hero'),st=$('#stage');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`});
+hero.addEventListener('pointerleave',()=>st.style.transform='');
+// 3D ring
+const items=[['Bridal Couture','Wedding · Engagement'],['Bespoke Creations','Price on request'],['Evening & Occasion','Gowns · Reception'],['Aso-Ebi & Celebration','Group orders'],['Ready-to-Wear','Selected pieces']];
+const ring=$('#ring'),tones=['','dk','ch','dk',''];
+ring.innerHTML=items.map((it,i)=>`<div class="card3" data-i="${i}"><div class="ph ${tones[i]}"><span class="tag">0${i+1}</span><svg viewBox="0 0 100 200"><use href="#${sy[i%3]}"/></svg></div><b>${it[0]}</b><span>${it[1].toUpperCase()}</span></div>`).join('');
+const cards=[...ring.children];let rot=0,vel=0,drag=false,lx=0;
+function layout(){const w=ring.offsetWidth,R=(w/2)/Math.tan(Math.PI/items.length)+w*.32;cards.forEach((c,i)=>c.style.transform=`rotateY(${i*360/items.length}deg) translateZ(${R}px)`);ring.dataset.r=R}
+layout();addEventListener('resize',layout);
+const sc=$('#scene');
+sc.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;sc.setPointerCapture(e.pointerId)});
+sc.addEventListener('pointermove',e=>{if(!drag)return;vel=(e.clientX-lx)*.25;rot+=vel;lx=e.clientX});
+['pointerup','pointercancel'].forEach(n=>sc.addEventListener(n,()=>drag=false));
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(){if(!drag){if(Math.abs(vel)>.02){rot+=vel;vel*=.95}else if(!rm)rot+=.12}
+ring.style.transform=`translateZ(-${ring.dataset.r}px) rotateY(${rot}deg)`;requestAnimationFrame(loop)})();
+// products
+const P=[['Ìfé Gown','Bridal Couture','Price on request',''],['Adùn Evening Gown','Evening Gowns','₦ 850,000','dk'],['Ọba Reception Dress','Reception','₦ 620,000','ch'],['Àṣà Aso-Ebi Set','Aso-Ebi','Price on request',''],['Ọlá Corset Gown','Bridal Couture','Price on request','ch'],['Ẹ̀wà Occasion Dress','Occasion Wear','₦ 480,000',''],['Ìyàwó Veil','Accessories','₦ 120,000','dk'],['Àlàkẹ́ Cape Gown','Bespoke','Price on request','ch']];
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>';
+$('#grid').innerHTML=P.map((p,i)=>`<article class="prod"><div class="tilt"><div class="ph ${p[3]}" style="position:relative"><span class="tag">Demo</span><button class="wish" aria-label="Add to wishlist">${heart}</button><svg viewBox="0 0 100 200"><use href="#${sy[i%3]}"/></svg><a class="view" href="#bespoke">${p[2].startsWith('Price')?'REQUEST A PRIVATE ENQUIRY':'VIEW DETAILS'}</a></div><div class="meta"><div><div class="c">${p[1]}</div><h3>${p[0]}</h3></div><div class="pr">${p[2]}</div></div></div></article>`).join('');
+let wc=0;document.querySelectorAll('.wish').forEach(b=>b.onclick=()=>{b.classList.toggle('on');wc+=b.classList.contains('on')?1:-1;$('#wc').textContent=`Wishlist (${wc})`;toast(b.classList.contains('on')?'SAVED TO WISHLIST':'REMOVED')});
+document.querySelectorAll('.prod').forEach(el=>{const t=el.querySelector('.tilt');
+el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
+el.addEventListener('pointerleave',()=>t.style.transform='')});
+// instagram placeholders
+$('#ig').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="ph ${['','dk','ch'][i%3]}"><svg viewBox="0 0 100 200"><use href="#${sy[(i+1)%3]}"/></svg></div>`).join('');
+$('#nf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('THANK YOU. YOU ARE ON THE LIST.')};
+</script>
+</body>
+</html>
